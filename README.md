@@ -6,11 +6,11 @@
 
 1. Создай пустой публичный репозиторий, например `Orbita`.
 2. Распакуй архив. Загрузи его содержимое в корень репозитория через **Add file → Upload files**. В новом пустом репозитории можно нажать **uploading an existing file**.
-3. Проверь, что `index.html`, `app.js`, `style.css`, `prompts.js`, `covers.js` и `orbita.svg` лежат рядом. Нажми **Commit changes**.
+3. Проверь, что `index.html`, `app.js`, `style.css`, `prompts.js`, `covers.js`, `hd-index.js` и `orbita.svg` лежат рядом с папкой `media/`. Нажми **Commit changes**.
 4. Открой **Settings → Pages**. В разделе **Build and deployment** выбери **Deploy from a branch**, ветку `main` и каталог `/ (root)`. Нажми **Save**.
 5. После публикации в **Settings → Pages** появится ссылка на сайт. Для репозитория `Orbita` обычный адрес выглядит как `https://ИМЯ-ПОЛЬЗОВАТЕЛЯ.github.io/Orbita/`.
 
-Сборка, сервер приложений и ключи API не нужны. Для локального просмотра открой `index.html` из распакованной папки.
+Сборка, сервер приложений и ключи API не нужны. Для локального просмотра открой `index.html` из распакованной папки. Для увеличенных обложек запусти локальный HTTP-сервер в этой папке, например `python3 -m http.server 8000`, и открой `http://localhost:8000`.
 
 ## Данные
 
