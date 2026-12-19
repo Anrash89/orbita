@@ -280,16 +280,6 @@ function endTouch(e){
 canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=endTouch;
 canvas.onpointerleave=()=>{if(!touches.size)unhover()};
 let feedback;
-const promptField=$('promptText');
-function sizePrompt(){
- if(!detail.open||detail.classList.contains('large'))return;
- const y=$('detailBody').scrollTop, iy=$('info').scrollTop;
- promptField.style.height='auto';
- promptField.style.height=Math.ceil(promptField.scrollHeight)+'px';
- $('detailBody').scrollTop=y;$('info').scrollTop=iy;
-}
-window.addEventListener('resize',sizePrompt);
-if(document.fonts)document.fonts.ready.then(sizePrompt);
 function openItem(o,keep=false){
  if(!o)return;
  unhover();vx=vy=0;
@@ -297,7 +287,7 @@ function openItem(o,keep=false){
  current=o;
  $('cover').alt='Пример · '+o.t;$('cover').src=art(o.a);$('kind').textContent=cats[o.c]+' / '+o.g;
  $('title').textContent=o.t;$('use').textContent=o.u;
- $('promptText').value=o.p;$('undo').hidden=true;
+ $('promptText').textContent=o.p;
  $('copy').innerHTML=svg('copy')+'Скопировать промт';clearTimeout(feedback);
  $('index').textContent=num(modalList.indexOf(o)+1)+' / '+num(modalList.length);
  $('prev').disabled=$('next').disabled=modalList.length<2;
@@ -305,19 +295,29 @@ function openItem(o,keep=false){
  $('source').textContent='Открыть в таблице · строка '+o.row;
  heart($('like'),o);
  if(!detail.open)detail.showModal();
- sizePrompt();$('detailBody').scrollTop=$('info').scrollTop=promptField.scrollTop=0;setPhotoZoom(1)
+ $('detailBody').scrollTop=$('info').scrollTop=0;setPhotoZoom(1)
 }
 function navigate(dir){openItem(modalList[mod(modalList.indexOf(current)+dir,modalList.length)],true)}
 $('prev').onclick=()=>navigate(-1);$('next').onclick=()=>navigate(1);
 $('like').onclick=()=>star(current);
 $('random').onclick=()=>{if(matches.length)openItem(matches[Math.floor(Math.random()*matches.length)])};
-promptField.oninput=()=>{$('undo').hidden=promptField.value===current.p;sizePrompt()};
-$('undo').onclick=()=>{promptField.value=current.p;promptField.scrollTop=0;promptField.focus({preventScroll:true});$('undo').hidden=true;sizePrompt()};
 $('copy').onclick=async()=>{
- const v=$('promptText');let done=false;
- try{await navigator.clipboard.writeText(v.value);done=true}catch{v.focus();v.select();try{done=document.execCommand('copy')}catch{}}
- $('copy').innerHTML=done?svg('check')+'Скопировано':'Выделено для копирования';
- clearTimeout(feedback);feedback=setTimeout(()=>$('copy').innerHTML=svg('copy')+'Скопировать промт',1800)
+ const item=current,button=$('copy'),text=item.p;
+ let done=false;
+ try{await navigator.clipboard.writeText(text);done=true}catch{
+  const fallback=document.createElement('textarea');
+  fallback.readOnly=true;
+  fallback.tabIndex=-1;
+  fallback.style.cssText='position:fixed;inset:0 auto auto 0;width:1px;height:1px;opacity:0;pointer-events:none';
+  fallback.value=text;
+  detail.append(fallback);
+  try{fallback.select();done=document.execCommand('copy')}catch{}
+  fallback.remove();
+  if(item===current&&detail.open)button.focus({preventScroll:true});
+ }
+ if(item!==current||!detail.open)return;
+ button.innerHTML=done?svg('check')+'Скопировано':'Не удалось скопировать';
+ clearTimeout(feedback);feedback=setTimeout(()=>button.innerHTML=svg('copy')+'Скопировать промт',1800)
 };
 let imgScale=1,ix=0,iy=0;
 function setPhotoZoom(s,x=0,y=0){
@@ -328,7 +328,7 @@ function setPhotoZoom(s,x=0,y=0){
 }
 function enlarge(on){
  detail.classList.toggle('large',on);$('expand').innerHTML=svg(on?'close':'expand');
- $('expand').setAttribute('aria-label',on?'Вернуться к тексту':'Увеличить изображение');setPhotoZoom(1);sizePrompt()
+ $('expand').setAttribute('aria-label',on?'Вернуться к тексту':'Увеличить изображение');setPhotoZoom(1)
 }
 $('expand').onclick=()=>enlarge(!detail.classList.contains('large'));
 detail.onclose=()=>enlarge(false);

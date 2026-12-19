@@ -7,10 +7,10 @@
 <meta name="description" content="Orbita — 1 332 промта с отдельными иллюстрациями. Вращай 3D-сферу, ищи по теме и сохраняй любимые промты.">
 <title>Orbita • Библиотека промтов</title>
 <link rel="icon" href="orbita.svg">
-<link rel="stylesheet" href="style.css?v=orbita-20261219-layout1">
+<link rel="stylesheet" href="style.css?v=orbita-20261219-copy1">
 <script src="prompts.js" defer></script>
 <script src="covers.js" defer></script>
-<script src="app.js?v=orbita-20261219-layout1" defer></script>
+<script src="app.js?v=orbita-20261219-copy1" defer></script>
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -61,7 +61,7 @@
 <dialog id="keys" class="panel">
 <div class="line"><h2>Как пользоваться</h2><button class="circle" data-close data-i="close" aria-label="Закрыть"></button></div>
 <p>Тяни сферу в любую сторону. По вертикали открываются новые ряды. Приближай колёсиком или двумя пальцами.</p>
-<p>Нажми на картинку, чтобы открыть промт. Листай картинки свайпом или стрелками. Текст можно изменить перед копированием.</p>
+<p>Нажми на картинку, чтобы открыть промт. Листай картинки свайпом или стрелками. Скопируй промт кнопкой внизу карточки.</p>
 <p class="shortcuts">Для поиска нажми <kbd>/</kbd>, для случайного промта <kbd>R</kbd>. Клавиша <kbd>Esc</kbd> закрывает окно.</p>
 <p>У каждого промта своя иллюстрация. Обложки показывают идею и стиль. Точный результат зависит от модели и исходных данных. Избранное хранится в этом браузере.</p>
 <a href="https://docs.google.com/spreadsheets/d/18zJTeFwfx1_klVIvPVjE7y3fkofJYJ8iO4chYcbj6_U/edit" target="_blank" rel="noopener">Открыть исходную таблицу</a>
@@ -78,10 +78,9 @@
 <div id="info">
 <h2 id="title"></h2><p id="use"></p>
 <div class="prompt-box">
-<div class="line prompt-head"><label for="promptText">Промт</label><button id="undo" hidden>Вернуть оригинал</button></div>
-<textarea id="promptText" spellcheck="false" rows="3" aria-describedby="promptNote"></textarea>
+<div class="line prompt-head"><h3>Промт</h3></div>
+<p id="promptText"></p>
 </div>
-<p id="promptNote">Текст можно изменить перед копированием.</p>
 <a id="source" target="_blank" rel="noopener">Строка в таблице</a>
 </div>
 </div>
