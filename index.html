@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Orbita — 1 332 промта с отдельными иллюстрациями. Вращай 3D-сферу, ищи по теме и сохраняй любимые промты.">
+<title>Orbita • Библиотека промтов</title>
+<link rel="icon" href="orbita.svg">
+<link rel="stylesheet" href="style.css">
+<script src="prompts.js" defer></script>
+<script src="covers.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<header>
+<button id="brand" title="Вернуться к библиотеке"><img src="orbita.svg" width="44" height="41" alt=""><span>Orbita</span><sup id="mobileCount"></sup></button>
+<nav aria-label="Коллекции">
+<button class="active" id="all">Все промты<sup id="total"></sup></button>
+<button id="faves" title="Избранное" data-i="heart" aria-label="Избранное"><span>Избранное</span><sup id="fcount" hidden></sup></button>
+</nav>
+<div class="tools">
+<button id="searchToggle" data-i="search" aria-label="Найти промт" aria-expanded="false"></button>
+<div id="searchBox" role="search"><i data-i="search"></i><input id="query" type="search" placeholder="Найти промт" aria-label="Поиск промтов" autocomplete="off"><kbd>/</kbd><button id="clear" data-i="close" aria-label="Очистить поиск" hidden></button></div>
+<button id="filter" data-i="filter" aria-label="Фильтры"><span>Фильтры</span><b hidden></b></button>
+<button id="help" data-i="help" aria-label="Управление" title="Как пользоваться"></button>
+</div>
+</header>
+<main>
+<canvas id="sphere" tabindex="0" aria-label="Сфера промтов. Перетаскивайте мышью или используйте стрелки. Enter откроет карточку в центре."></canvas>
+<div id="tip" hidden></div>
+<button id="hint" hidden>Управление жестами</button>
+<section id="results" hidden><div id="resultHead"><h1 id="summary"></h1><button id="remove" hidden>Сбросить</button></div><div id="grid"></div></section>
+<div id="nothing" hidden><i data-i="search"></i><h2></h2><p></p><button class="accent" id="backAll">Все промты</button></div>
+<div id="loading" role="status">Загружаю библиотеку…</div>
+</main>
+<footer>
+<div id="views" aria-label="Вид библиотеки">
+<button class="active" id="view3" data-i="globe" title="Сфера" aria-label="Сфера"><span>Сфера</span></button>
+<button id="view2" data-i="grid" title="Сетка" aria-label="Сетка"><span>Сетка</span></button>
+</div>
+<div id="zoom">
+<button id="less" data-i="minus" aria-label="Отдалить"></button>
+<div class="dial"><button id="percent" title="Сбросить масштаб">100%</button>
+<div class="scale"><div id="ticks" aria-hidden="true"></div><input id="range" type="range" min="0" max="200" value="100" aria-label="Масштаб"></div>
+</div>
+<button id="more" data-i="plus" aria-label="Приблизить"></button>
+</div>
+<div class="tools">
+<button id="random" data-i="dice" aria-label="Случайный промт" title="Случайный промт (R)"><span>Случайный промт</span></button>
+<button id="fullscreen" data-i="expand" aria-label="На весь экран" title="На весь экран"></button>
+</div>
+</footer>
+<dialog id="filters" class="panel">
+<div class="line"><h2>Фильтры</h2><button class="circle" data-close data-i="close" aria-label="Закрыть"></button></div>
+<h3>Категория</h3><div id="categories"></div>
+<label for="topic">Раздел</label><select id="topic"></select>
+<div class="line actions"><button id="reset">Сбросить</button><button id="apply" class="accent">Показать</button></div>
+</dialog>
+<dialog id="keys" class="panel">
+<div class="line"><h2>Как пользоваться</h2><button class="circle" data-close data-i="close" aria-label="Закрыть"></button></div>
+<p>Тяни сферу в любую сторону. По вертикали открываются новые ряды. Приближай колёсиком или двумя пальцами.</p>
+<p>Нажми на картинку, чтобы открыть промт. Листай картинки свайпом или стрелками. Текст можно изменить перед копированием.</p>
+<p class="shortcuts">Для поиска нажми <kbd>/</kbd>, для случайного промта <kbd>R</kbd>. Клавиша <kbd>Esc</kbd> закрывает окно.</p>
+<p>У каждого промта своя иллюстрация. Обложки показывают идею и стиль. Точный результат зависит от модели и исходных данных. Избранное хранится в этом браузере.</p>
+<a href="https://docs.google.com/spreadsheets/d/18zJTeFwfx1_klVIvPVjE7y3fkofJYJ8iO4chYcbj6_U/edit" target="_blank" rel="noopener">Открыть исходную таблицу</a>
+</dialog>
+<dialog id="detail">
+<div class="detail-body">
+<div id="visual">
+<img id="cover" alt="Пример стиля" draggable="false">
+<span class="sample">Пример стиля</span>
+<button id="expand" class="circle" data-i="expand" aria-label="Увеличить изображение"></button>
+<div class="pager group"><button id="prev" data-i="prev" aria-label="Предыдущий промт"></button><span id="index"></span><button id="next" data-i="next" aria-label="Следующий промт"></button></div>
+</div>
+<div id="info">
+<div class="line"><span id="kind"></span><button class="circle" data-close data-i="close" aria-label="Закрыть"></button></div>
+<h2 id="title"></h2><p id="use"></p>
+<div class="line"><label for="promptText">Промт</label><button id="undo" hidden>Вернуть оригинал</button></div>
+<textarea id="promptText" spellcheck="false"></textarea>
+<div class="line actions"><button class="accent" id="copy" data-i="copy">Скопировать промт</button><button id="like" class="circle" data-i="heart" aria-label="В избранное"></button></div>
+<a id="source" target="_blank" rel="noopener">Строка в таблице</a>
+</div>
+</div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
