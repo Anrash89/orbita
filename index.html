@@ -7,10 +7,10 @@
 <meta name="description" content="Orbita — 1 332 промта с отдельными иллюстрациями. Вращай 3D-сферу, ищи по теме и сохраняй любимые промты.">
 <title>Orbita • Библиотека промтов</title>
 <link rel="icon" href="orbita.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=orbita-20261219-layout1">
 <script src="prompts.js" defer></script>
 <script src="covers.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js?v=orbita-20261219-layout1" defer></script>
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -66,8 +66,9 @@
 <p>У каждого промта своя иллюстрация. Обложки показывают идею и стиль. Точный результат зависит от модели и исходных данных. Избранное хранится в этом браузере.</p>
 <a href="https://docs.google.com/spreadsheets/d/18zJTeFwfx1_klVIvPVjE7y3fkofJYJ8iO4chYcbj6_U/edit" target="_blank" rel="noopener">Открыть исходную таблицу</a>
 </dialog>
-<dialog id="detail">
-<div class="detail-body">
+<dialog id="detail" aria-labelledby="title">
+<div class="detail-head line"><span id="kind"></span><button class="circle" data-close data-i="close" aria-label="Закрыть" autofocus></button></div>
+<div class="detail-body" id="detailBody">
 <div id="visual">
 <img id="cover" alt="Пример стиля" draggable="false">
 <span class="sample">Пример стиля</span>
@@ -75,14 +76,16 @@
 <div class="pager group"><button id="prev" data-i="prev" aria-label="Предыдущий промт"></button><span id="index"></span><button id="next" data-i="next" aria-label="Следующий промт"></button></div>
 </div>
 <div id="info">
-<div class="line"><span id="kind"></span><button class="circle" data-close data-i="close" aria-label="Закрыть"></button></div>
 <h2 id="title"></h2><p id="use"></p>
-<div class="line"><label for="promptText">Промт</label><button id="undo" hidden>Вернуть оригинал</button></div>
-<textarea id="promptText" spellcheck="false"></textarea>
-<div class="line actions"><button class="accent" id="copy" data-i="copy">Скопировать промт</button><button id="like" class="circle" data-i="heart" aria-label="В избранное"></button></div>
+<div class="prompt-box">
+<div class="line prompt-head"><label for="promptText">Промт</label><button id="undo" hidden>Вернуть оригинал</button></div>
+<textarea id="promptText" spellcheck="false" rows="3" aria-describedby="promptNote"></textarea>
+</div>
+<p id="promptNote">Текст можно изменить перед копированием.</p>
 <a id="source" target="_blank" rel="noopener">Строка в таблице</a>
 </div>
 </div>
+<div class="line actions detail-actions"><button class="accent" id="copy" data-i="copy">Скопировать промт</button><button id="like" class="circle" data-i="heart" aria-label="В избранное"></button></div>
 </dialog>
 <div id="toast" role="status" hidden></div>
 </body></html>
